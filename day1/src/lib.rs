@@ -56,16 +56,14 @@ pub fn solve_part_2(input: &String) -> i64
 {
     let target_count = 3;
 
-    let freq_map = input.lines()
+    let mut freq_list = input.lines()
         .filter_map(|line| line.parse::<i32>().ok())
         .fold(HashMap::new(), |mut freq_map, id| {
             let freq = *freq_map.get(&id).unwrap_or(&0) + 1;
             freq_map.insert(id, freq);
             return freq_map
-        });
-
-    let mut freq_list = freq_map.into_iter()
-        .map(|(id, freq)| (id as i64, freq as i64))
+        })
+        .into_iter()
         .collect::<Vec<_>>();
 
     freq_list.sort_by(|(_, freq1), (_, freq2)| freq1.cmp(freq2));
