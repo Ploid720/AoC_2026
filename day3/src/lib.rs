@@ -40,7 +40,7 @@ pub fn solve_part_2(input: &String) -> u64
         .flat_map(|(y, line)| line.chars()
             .enumerate()
             .filter(|(_, c)| *c == '#')
-            .map(move |(x, _)| (x, y)))
+            .map(move |(x, _)| (x as isize, y as isize)))
         .collect();
 
     let max_x = *trees.iter()
